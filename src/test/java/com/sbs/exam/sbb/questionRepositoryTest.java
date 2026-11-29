@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Optional;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
@@ -26,6 +27,12 @@ public class questionRepositoryTest {
         createSampleData();
     }
     void crearData() {
+        questionRepository.disalbleForeignKey();
+        questionRepository.truncate();
+        questionRepository.ensalbleForeignKey();
+    }
+
+    public static void crearData(QuestionRepository questionRepository) {
         questionRepository.disalbleForeignKey();
         questionRepository.truncate();
         questionRepository.ensalbleForeignKey();
@@ -108,6 +115,31 @@ public class questionRepositoryTest {
         assertThat(questionRepository.count()).isEqualTo(--lastSampleDataId);
 
     }
+    @Test
+    void findAll() {
+        List<Question> all = questionRepository.findAll();
+        assertThat(all.size()).isEqualTo(lastSampleDataId);
+        Question q = all.get(0);
+        assertThat(q.getSubject()).isEqualTo("제목1");
+
+    }
+    @Test
+    void findBySubject() {
+        Question q = questionRepository.findBySubject("sbb가 무엇인가?");
+        assertThat(q.getId()).isEqualTo(3);
+    }
+    @Test
+    void findBySubjectAndCcontent() {
+        Question q = questionRepository.findBySubjectAndContent("sbb가 무엇인가?", "sbb로 시작하기");
+        assertThat(q.getId()).isEqualTo(3);
+    }
+    @Test
+    void findBySubjectLike() {
+        List<Question> qList = questionRepository.findBySubjectLike("sbb%");
+        Question q = qList.get(0);
+        assertEquals("sbb가 무엇인가?", q.getSubject());
+    }
+
 }
 
 
