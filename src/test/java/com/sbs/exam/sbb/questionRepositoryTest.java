@@ -33,12 +33,14 @@ public class questionRepositoryTest {
     }
 
     public static void crearData(QuestionRepository questionRepository) {
-        questionRepository.disalbleForeignKey();
-        questionRepository.truncate();
-        questionRepository.ensalbleForeignKey();
+        questionRepository.trucateTable();
     }
 
     void createSampleData() {
+        lastSampleDataId = createSampleData(questionRepository);
+    }
+
+    public static int createSampleData(QuestionRepository questionRepository) {
 
         Question q1 = Question.builder()
                 .subject("제목1")
@@ -69,6 +71,8 @@ public class questionRepositoryTest {
 
         questionRepository.save(q3);
         lastSampleDataId = q3.getId();
+
+        return q3.getId();
     }
 
     @Test

@@ -7,22 +7,12 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
-public interface QuestionRepository extends JpaRepository<Question, Integer> {
+public interface QuestionRepository extends JpaRepository<Question, Integer> , RepositoryUtil{
 
     @Transactional
     @Modifying //생략가능
     @Query(value = "truncate question", nativeQuery = true)
     void truncate();
-
-    @Transactional
-    @Modifying //생략가능
-    @Query(value = "SET FOREIGN_KEY_CHECKS = 0", nativeQuery = true)
-    void disalbleForeignKey();
-
-    @Transactional
-    @Modifying //생략가능
-    @Query(value = "SET FOREIGN_KEY_CHECKS = 1", nativeQuery = true)
-    void ensalbleForeignKey();
 
 
     Question findBySubject(String subject);

@@ -27,34 +27,13 @@ public class answerRepositoryTest {
     void crearData() {
 
         questionRepositoryTest.crearData(questionRepository);
-        questionRepository.disalbleForeignKey();
-      //  questionRepository.truncate();
-        answerRepository.truncate();
-        questionRepository.ensalbleForeignKey();
+        answerRepository.trucateTable();
+
     }
 
     void createSampleData() {
 
-        Question q1 = Question.builder()
-                .subject("sbb가 무엇인가?")
-                .content("sbb로 시작하기")
-                .createDate(LocalDateTime.now())
-                .answerList(null)
-                .build();
-
-        Question q2 = Question.builder()
-                .subject("제목2")
-                .content("내용2")
-                .createDate(LocalDateTime.now())
-                .answerList(null)
-                .build();
-
-
-        questionRepository.save(q1);
-        lastSampleDataId = q1.getId();
-
-        questionRepository.save(q2);
-        lastSampleDataId = q2.getId();
+        questionRepositoryTest.createSampleData(questionRepository);
 
     }
 
