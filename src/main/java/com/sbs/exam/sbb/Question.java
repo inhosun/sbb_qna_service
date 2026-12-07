@@ -2,14 +2,16 @@ package com.sbs.exam.sbb;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.springframework.data.repository.cdi.Eager;
 
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
+@Builder
 @AllArgsConstructor
 @Entity
-@Builder
 @Getter
 @Setter
 @NoArgsConstructor
@@ -27,8 +29,14 @@ public class Question {
 
     private LocalDateTime createDate;
 
-    @OneToMany(mappedBy = "question", cascade = CascadeType.REMOVE)
-    private List<Answer> answerList;
+    //@OneToMany(mappedBy = "question", cascade = CascadeType.REMOVE ,fetch = FetchType.EAGER)
+    @OneToMany(mappedBy = "question", cascade = CascadeType.REMOVE )
+    @Builder.Default
+    private List<Answer> answerList = new ArrayList<>();
 
 
+    public void addAnswer(Answer answer) {
+        answer.setQuestion(this);
+        getAnswerList().add(answer);
+    }
 }

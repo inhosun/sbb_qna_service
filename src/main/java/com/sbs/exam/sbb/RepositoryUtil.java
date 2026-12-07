@@ -17,9 +17,9 @@ public interface RepositoryUtil {
     void ensalbleForeignKey();
 
     default void trucateTable() {
-        disalbleForeignKey();
+        //disalbleForeignKey();
         truncate();
-        ensalbleForeignKey();
+        //ensalbleForeignKey();
     }
 
     void truncate();

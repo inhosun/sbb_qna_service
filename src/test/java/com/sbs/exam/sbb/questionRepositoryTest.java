@@ -27,12 +27,14 @@ public class questionRepositoryTest {
         createSampleData();
     }
     void crearData() {
-        questionRepository.disalbleForeignKey();
-        questionRepository.truncate();
-        questionRepository.ensalbleForeignKey();
+      //  questionRepository.disalbleForeignKey();
+        questionRepository.deleteAll();
+        questionRepository.trucateTable();
+        //questionRepository.ensalbleForeignKey();
     }
 
     public static void crearData(QuestionRepository questionRepository) {
+        questionRepository.deleteAll();
         questionRepository.trucateTable();
     }
 
@@ -46,21 +48,18 @@ public class questionRepositoryTest {
                 .subject("제목1")
                 .content("내용1")
                 .createDate(LocalDateTime.now())
-                .answerList(null)
                 .build();
 
         Question q2 = Question.builder()
                 .subject("제목2")
                 .content("내용2")
                 .createDate(LocalDateTime.now())
-                .answerList(null)
                 .build();
 
         Question q3 = Question.builder()
                 .subject("sbb가 무엇인가?")
                 .content("sbb로 시작하기")
                 .createDate(LocalDateTime.now())
-                .answerList(null)
                 .build();
 
         questionRepository.save(q1);
@@ -81,14 +80,12 @@ public class questionRepositoryTest {
                 .subject("sbb가 무엇인가?")
                 .content("sbb로 시작하기")
                 .createDate(LocalDateTime.now())
-                .answerList(null)
                 .build();
 
         Question q2 = Question.builder()
                 .subject("제목2")
                 .content("내용2")
                 .createDate(LocalDateTime.now())
-                .answerList(null)
                 .build();
 
         questionRepository.save(q1);
