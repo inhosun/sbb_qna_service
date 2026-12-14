@@ -1,12 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
-<table>
-    <thead>
+<html layout:decorate="~{layout}">
+<div layout:fragment="content" class="container my-3">
+<table class="table">
+    <h2>질문 리스트</h2>
+    <thead class="table-dark">
         <tr>
             <th>번호</th>
             <th>제목</th>
@@ -14,18 +10,39 @@
         </tr>
     </thead>
     <tbody>
-      <!--  <tr th:each="question : ${qustionList}"> -->
-        <tr th:each="question, loop : ${qustionList}">
-            <td>
-                <!--[[${loop.index}]]/[[${loop.size}]]-->
-                [[${loop.count}]]
-                </td>
+        <tr th:each="question, loop : ${paging}">
+            <td th:text="${loop.count}"></td>
             <!--<td th:text="${question.subject}"></td>-->
-            <td>[[${question.subject}]]</td>
-            <td th:text="${question.createDate}"></td>
+            <td><a th:href="@{|/question/detail/${question.id}|}" th:text="${question.subject}"></a></td>
+           <!-- <td>[[${#strings.substring(question.createDate,2,10)}]]</td>-->
+            <!--<td th:text="|${#strings.substring(question.createDate,2,16)}분|"></td>-->
+            <td th:text="${#temporals.format(question.createDate,'yyyy-MM-dd HH:mm:ss')}"></td>
         </tr>
 
     </tbody>
 </table>
+    <div th:if="${!paging.isEmpty()}">
+        <ul class="pagination justify-content-center">
+            <li class="page-item" th:classappend="${!paging.hasPrevious} ? 'disabled'">
+                <a th:href="@{|?page=${paging.number - 1}|}" class="page-link">
+                    <span>이전</span>
+                </a>
+            </li>
+            <li class="page-item"
+                th:if="${page > paging.number-5 and page < paging.number+5}"
+                th:classappend="${page == paging.number} ? 'active'"
+                th:each="page : ${#numbers.sequence(0, paging.totalPages - 1)}">
+                <a th:href="@{|?page=${page}|}" class="page-link" th:text="${page}"></a>
+            </li>
+            <li class="page-item" th:classappend="${!paging.hasNext} ? 'disabled'">
+                <a th:href="@{|?page=${paging.number + 1}|}" class="page-link">
+                    <span>다음</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+<a th:href="@{|/question/create|}" class="btn btn-primary">질문 등록하기</a>
+
+</div>
 </body>
 </html>

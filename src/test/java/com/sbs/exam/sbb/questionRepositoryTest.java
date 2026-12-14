@@ -1,5 +1,7 @@
 package com.sbs.exam.sbb;
 
+import com.sbs.exam.sbb.question.Question;
+import com.sbs.exam.sbb.question.QuestionRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -7,7 +9,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Optional;
+import java.util.stream.IntStream;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -16,7 +18,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @SpringBootTest
 public class questionRepositoryTest {
     @Autowired
-    private  QuestionRepository questionRepository;
+    private QuestionRepository questionRepository;
 
     private static int lastSampleDataId;
 
@@ -41,6 +43,8 @@ public class questionRepositoryTest {
     void createSampleData() {
         lastSampleDataId = createSampleData(questionRepository);
     }
+
+
 
     public static int createSampleData(QuestionRepository questionRepository) {
 
@@ -139,6 +143,21 @@ public class questionRepositoryTest {
         List<Question> qList = questionRepository.findBySubjectLike("sbb%");
         Question q = qList.get(0);
         assertEquals("sbb가 무엇인가?", q.getSubject());
+    }
+
+    @Test
+    void createManySampleDate() {
+        boolean run = true;
+
+        if(run == false) return;
+
+        IntStream.rangeClosed(3, 300).forEach(ID -> {
+            Question question = new Question();
+            question.setSubject("%d번 질문 ".formatted(ID));
+            question.setContent("%d번 질문의 내용".formatted(ID));
+            question.setCreateDate(LocalDateTime.now());
+            questionRepository.save(question);
+        });
     }
 
 }

@@ -1,5 +1,6 @@
-package com.sbs.exam.sbb;
+package com.sbs.exam.sbb.answer;
 
+import com.sbs.exam.sbb.question.Question;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;

@@ -1,8 +1,8 @@
-package com.sbs.exam.sbb;
+package com.sbs.exam.sbb.question;
 
+import com.sbs.exam.sbb.answer.Answer;
 import jakarta.persistence.*;
 import lombok.*;
-import org.springframework.data.repository.cdi.Eager;
 
 
 import java.time.LocalDateTime;
@@ -30,9 +30,9 @@ public class Question {
     private LocalDateTime createDate;
 
     //@OneToMany(mappedBy = "question", cascade = CascadeType.REMOVE ,fetch = FetchType.EAGER)
-    @OneToMany(mappedBy = "question", cascade = CascadeType.REMOVE )
+    @OneToMany(mappedBy = "question", cascade = CascadeType.REMOVE ,fetch = FetchType.LAZY )
     @Builder.Default
-    private List<Answer> answerList = new ArrayList<>();
+       private List<Answer> answerList = new ArrayList<>();
 
 
     public void addAnswer(Answer answer) {

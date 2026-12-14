@@ -1,7 +1,7 @@
 package com.sbs.exam.sbb;
 
-import lombok.AllArgsConstructor;
-import lombok.RequiredArgsConstructor;
+import com.sbs.exam.sbb.question.Question;
+import com.sbs.exam.sbb.question.QuestionRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class SbbApplicationTests {
 
 	@Autowired
-	private  QuestionRepository questionRepository;
+	private QuestionRepository questionRepository;
 
 	@Test
 	void contextLoads() {
