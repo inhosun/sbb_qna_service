@@ -1,6 +1,7 @@
 package com.sbs.exam.sbb.answer;
 
 import com.sbs.exam.sbb.question.Question;
+import com.sbs.exam.sbb.user.SiteUser;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -23,6 +24,11 @@ public class Answer {
     @ManyToOne
   //  @JoinColumn(foreignKey = @ForeignKey(value = ConstraintMode.NO_CONSTRAINT))// 외래키 제거
     private Question question;
+
+    @ManyToOne
+    private SiteUser author;
+
+    private LocalDateTime modifyDate;
 
 
 }

@@ -1,6 +1,7 @@
 package com.sbs.exam.sbb.question;
 
 import com.sbs.exam.sbb.answer.Answer;
+import com.sbs.exam.sbb.user.SiteUser;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -35,8 +36,13 @@ public class Question {
        private List<Answer> answerList = new ArrayList<>();
 
 
+    @ManyToOne
+    private SiteUser author;
+
     public void addAnswer(Answer answer) {
         answer.setQuestion(this);
         getAnswerList().add(answer);
     }
+
+    private LocalDateTime modifyDate;
 }

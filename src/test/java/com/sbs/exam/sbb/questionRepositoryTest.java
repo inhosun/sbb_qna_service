@@ -1,7 +1,11 @@
 package com.sbs.exam.sbb;
 
+import com.sbs.exam.sbb.answer.AnswerRepository;
 import com.sbs.exam.sbb.question.Question;
 import com.sbs.exam.sbb.question.QuestionRepository;
+import com.sbs.exam.sbb.user.SiteUser;
+import com.sbs.exam.sbb.user.UserRepository;
+import com.sbs.exam.sbb.user.UserService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,6 +24,15 @@ public class questionRepositoryTest {
     @Autowired
     private QuestionRepository questionRepository;
 
+    @Autowired
+    private AnswerRepository answerRepository;
+
+    @Autowired
+    private UserRepository userRepository;
+
+    @Autowired
+    private UserService userService;
+
     private static int lastSampleDataId;
 
     @BeforeEach
@@ -29,18 +42,12 @@ public class questionRepositoryTest {
         createSampleData();
     }
     void crearData() {
-      //  questionRepository.disalbleForeignKey();
-        questionRepository.deleteAll();
-        questionRepository.trucateTable();
-        //questionRepository.ensalbleForeignKey();
+        siteUserRepositoryTest.crearData(userRepository, questionRepository, answerRepository);
     }
 
-    public static void crearData(QuestionRepository questionRepository) {
-        questionRepository.deleteAll();
-        questionRepository.trucateTable();
-    }
 
     void createSampleData() {
+        siteUserRepositoryTest.createSampleData(userService);
         lastSampleDataId = createSampleData(questionRepository);
     }
 
@@ -52,17 +59,20 @@ public class questionRepositoryTest {
                 .subject("제목1")
                 .content("내용1")
                 .createDate(LocalDateTime.now())
+                .author(new SiteUser(1L))
                 .build();
 
         Question q2 = Question.builder()
                 .subject("제목2")
                 .content("내용2")
                 .createDate(LocalDateTime.now())
+                .author(new SiteUser(2L))
                 .build();
 
         Question q3 = Question.builder()
                 .subject("sbb가 무엇인가?")
                 .content("sbb로 시작하기")
+                .author(new SiteUser(1L))
                 .createDate(LocalDateTime.now())
                 .build();
 
